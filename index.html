@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio F — Photography</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --dark: #111111;
+            --mid: #1e1e1e;
+            --accent: #c8a97e;
+            --light: #f5f0eb;
+            --white: #ffffff;
+            --text-muted: #888888;
+            --font-serif: 'Georgia', 'Times New Roman', serif;
+            --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--light);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+        }
+
+        /* ── Navigation ─────────────────────────────────── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 4rem;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(200, 169, 126, 0.15);
+        }
+
+        .nav-logo {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 0.78rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* ── Hero ───────────────────────────────────────── */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://picsum.photos/1920/1080?random=10');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.35);
+            transform: scale(1.05);
+            transition: transform 8s ease;
+        }
+
+        .hero:hover .hero-bg {
+            transform: scale(1.0);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.72rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: clamp(3.5rem, 9vw, 7rem);
+            font-weight: 400;
+            letter-spacing: 0.06em;
+            line-height: 1.05;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-tagline {
+            font-size: 1.05rem;
+            font-weight: 300;
+            color: rgba(245, 240, 235, 0.75);
+            letter-spacing: 0.05em;
+            max-width: 480px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 0.9rem 2.6rem;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .hero-cta:hover {
+            background: var(--accent);
+            color: var(--black);
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0.5;
+            animation: pulse 2.5s ease-in-out infinite;
+        }
+
+        .scroll-hint span {
+            font-size: 0.65rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: var(--light);
+            animation: scrollLine 2.5s ease-in-out infinite;
+        }
+
+        @keyframes scrollLine {
+            0%, 100% { transform: scaleY(1); opacity: 1; }
+            50% { transform: scaleY(0.5); opacity: 0.3; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        /* ── Section commons ────────────────────────────── */
+        section {
+            padding: 6rem 4rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 400;
+            color: var(--white);
+            letter-spacing: 0.04em;
+        }
+
+        /* ── Gallery ────────────────────────────────────── */
+        #gallery {
+            background: var(--dark);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: auto;
+            gap: 0.8rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item:nth-child(7) {
+            grid-column: span 2;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+            min-height: 220px;
+        }
+
+        .gallery-item:nth-child(1) img {
+            min-height: 460px;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 10, 10, 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.4s ease;
+        }
+
+        .gallery-overlay-content {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+
+        .gallery-overlay-content span {
+            display: block;
+            font-size: 0.7rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--white);
+        }
+
+        .gallery-overlay-content .overlay-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            background: rgba(10, 10, 10, 0.5);
+        }
+
+        .gallery-item:hover .gallery-overlay-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── Services ───────────────────────────────────── */
+        #services {
+            background: var(--black);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(200, 169, 126, 0.15);
+            text-align: center;
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .service-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1.2rem;
+            display: block;
+        }
+
+        .service-title {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.04em;
+        }
+
+        .service-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* ── Featured Work (full-bleed image) ───────────── */
+        .featured {
+            padding: 0;
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+        }
+
+        .featured img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.45);
+        }
+
+        .featured-content {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .featured-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .featured-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 5vw, 4rem);
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .featured-sub {
+            font-size: 1rem;
+            color: rgba(245, 240, 235, 0.7);
+            max-width: 460px;
+        }
+
+        /* ── About ──────────────────────────────────────── */
+        #about {
+            background: var(--mid);
+        }
+
+        .about-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .about-image-wrap {
+            position: relative;
+        }
+
+        .about-image-wrap img {
+            width: 100%;
+            height: 520px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-image-accent {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 80%;
+            height: 80%;
+            border: 1px solid var(--accent);
+            z-index: -1;
+        }
+
+        .about-text .section-label {
+            text-align: left;
+        }
+
+        .about-text .section-title {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.85;
+            margin-bottom: 1.2rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(200, 169, 126, 0.2);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            color: var(--accent);
+            display: block;
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        /* ── Footer ─────────────────────────────────────── */
+        footer {
+            background: var(--black);
+            padding: 3.5rem 4rem;
+            border-top: 1px solid rgba(200, 169, 126, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-logo {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+        }
+
+        .footer-tagline {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.15em;
+            margin-top: 0.3rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.78rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-copy {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* ── Responsive ─────────────────────────────────── */
+        @media (max-width: 900px) {
+            nav {
+                padding: 1.2rem 2rem;
+            }
+
+            section {
+                padding: 4rem 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+            }
+
+            .gallery-item:nth-child(7) {
+                grid-column: span 2;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+            }
+
+            .about-inner {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-image-accent {
+                display: none;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(7) {
+                grid-column: span 1;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="nav-logo">Studio F</a>
+        <ul class="nav-links">
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <p class="hero-eyebrow">Photography &amp; Visual Art</p>
+            <h1 class="hero-title">Studio F</h1>
+            <p class="hero-tagline">Capturing moments that live beyond the frame — with intention, light, and soul.</p>
+            <a href="#gallery" class="hero-cta">View Portfolio</a>
+        </div>
+        <div class="scroll-hint">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="section-header">
+            <p class="section-label">Selected Works</p>
+            <h2 class="section-title">Portfolio</h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://picsum.photos/800/700?random=20" alt="Portrait series">
+                <div class="gallery-overlay">
+                    <div class="gallery-overlay-content">
+                        <div class="overlay-icon">&#10064;</div>
+                        <span>Portrait Series</span>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://picsum.photos/400/350?random=21" alt="Urban landscape">
+                <div class="gallery-overlay">
+                    <div class="gallery-overlay-content">
+                        <div class="overlay-icon">&#10064;</div>
+                        <span>Urban Landscape</span>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://picsum.photos/400/350?random=22" alt="Nature study">
+                <div class="gallery-overlay">
+                    <div class="gallery-overlay-content">
+                        <div class="overlay-icon">&#10064;</div>
+                        <span>Nature Study</span>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://picsum.photos/400/300?random=23" alt="Architecture">
+                <div class="gallery-overlay">
+                    <div class="gallery-overlay-content">
+                        <div class="overlay-icon">&#10064;</div>
+                        <span>Architecture</span>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://picsum.photos/400/300?random=24" alt="Still life">
+                <div class="gallery-overlay">
+                    <div class="gallery-overlay-content">
+                        <div class="overlay-icon">&#10064;</div>
+                        <span>Still Life</span>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://picsum.photos/400/300?random=25" alt="Fashion editorial">
+                <div class="gallery-overlay">
+                    <div class="gallery-overlay-content">
+                        <div class="overlay-icon">&#10064;</div>
+                        <span>Fashion Editorial</span>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://picsum.photos/800/320?random=26" alt="Documentary">
+                <div class="gallery-overlay">
+                    <div class="gallery-overlay-content">
+                        <div class="overlay-icon">&#10064;</div>
+                        <span>Documentary</span>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://picsum.photos/400/300?random=27" alt="Event coverage">
+                <div class="gallery-overlay">
+                    <div class="gallery-overlay-content">
+                        <div class="overlay-icon">&#10064;</div>
+                        <span>Event Coverage</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="section-header">
+            <p class="section-label">What I Offer</p>
+            <h2 class="section-title">Services</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-icon">&#9728;</span>
+                <h3 class="service-title">Portraits</h3>
+                <p class="service-desc">Individual and family portraits crafted with natural light and careful composition to reveal authentic character.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">&#9974;</span>
+                <h3 class="service-title">Events</h3>
+                <p class="service-desc">Weddings, corporate events, and private celebrations captured with discretion and an eye for the decisive moment.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">&#9632;</span>
+                <h3 class="service-title">Commercial</h3>
+                <p class="service-desc">Product and brand photography that tells your story — from concept and styling to final retouched images.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Full-Bleed -->
+    <div class="featured">
+        <img src="https://picsum.photos/1920/600?random=30" alt="Featured work">
+        <div class="featured-content">
+            <p class="featured-label">2024 Collection</p>
+            <h2 class="featured-title">Light &amp; Shadow</h2>
+            <p class="featured-sub">A study in contrast — where the absence of light defines the presence of form.</p>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="about-inner">
+            <div class="about-image-wrap">
+                <img src="https://picsum.photos/600/520?random=31" alt="Studio F photographer">
+                <div class="about-image-accent"></div>
+            </div>
+            <div class="about-text">
+                <p class="section-label">The Artist</p>
+                <h2 class="section-title">About Studio F</h2>
+                <p>Studio F is a fine-art photography practice based in the heart of the city. Founded on the belief that every photograph should carry an emotional weight, the studio works across portraiture, landscape, and commercial work with equal dedication.</p>
+                <p>Every session begins with a conversation. Understanding the story behind the image — the feeling you want to preserve — is what separates a snapshot from a photograph that endures.</p>
+                <p>With over a decade of experience and work published in international editorial and gallery settings, Studio F brings technical mastery and genuine artistry to every frame.</p>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">10+</span>
+                        <span class="stat-label">Years active</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">840</span>
+                        <span class="stat-label">Sessions</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">18</span>
+                        <span class="stat-label">Exhibitions</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div>
+            <div class="footer-logo">Studio F</div>
+            <div class="footer-tagline">Photography &amp; Visual Art</div>
+        </div>
+        <ul class="footer-links">
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+        <p class="footer-copy">&copy; 2024 Studio F. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
